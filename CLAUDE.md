@@ -36,7 +36,7 @@ To update plugins: open nvim and run `:Lazy update`, then commit the updated `la
 ## AeroSpace + Sketchybar (macOS)
 
 `aerospace/aerospace.toml` — tiling WM config. Launches sketchybar on startup and notifies it on workspace changes.
-`sketchybar/` — status bar with plugins for battery, clock, network, volume, Spotify, and AeroSpace workspace display.
+`sketchybar/` — status bar with plugins for battery, clock, network, volume, Apple Music, and AeroSpace workspace display.
 
 ## Zsh
 

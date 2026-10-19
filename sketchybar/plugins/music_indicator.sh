@@ -1,20 +1,20 @@
 #!/usr/bin/env sh
 
-# Spotify posts com.spotify.client.PlaybackStateChanged on every play, pause and
-# track change, so this item is event driven and needs no fast poll.
+# Music posts com.apple.Music.playerInfo on every play, pause and track change,
+# so this item is event driven and needs no fast poll.
 
-# Guard on the process list first. A tell block would launch Spotify if it is
-# not already running.
-if ! pgrep -x Spotify >/dev/null 2>&1; then
+# Guard on the process list first. A tell block would launch Music if it is not
+# already running.
+if ! pgrep -x Music >/dev/null 2>&1; then
   sketchybar --set "$NAME" drawing=off
   exit 0
 fi
 
-# One osascript call returns the state and the label. Spotify reports no artist
-# for a podcast, so fall back to the album. An empty result means no track is
-# loaded, so the item hides.
+# One osascript call returns the state and the label. Radio stations report no
+# artist, so fall back to the album. An empty result means no track is loaded,
+# so the item hides.
 STATUS="$(osascript <<'OSA'
-tell application "Spotify"
+tell application "Music"
   set playerStatus to player state as text
   if playerStatus is not "playing" and playerStatus is not "paused" then return ""
   set trackName to name of current track
@@ -35,7 +35,7 @@ LABEL="${STATUS#*|}"
 
 # A paused track stays on the bar, dimmed to Catppuccin overlay0.
 if [ "$STATE" = "playing" ]; then
-  ICON_COLOR=0xff1db954
+  ICON_COLOR=0xfffc3c44
   LABEL_COLOR=0xffcdd6f4
 else
   ICON_COLOR=0xff6c7086

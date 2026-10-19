@@ -71,16 +71,16 @@ sketchybar --add item clock right \
            --set network update_freq=5 script="$PLUGIN_DIR/network.sh" \
            --subscribe network wifi_change system_woke
 
-# Spotify posts this notification on every play, pause and track change, so the
-# item is event driven. update_freq is only a safety net, because Spotify posts
+# Music posts this notification on every play, pause and track change, so the
+# item is event driven. update_freq is only a safety net, because Music posts
 # nothing when it quits.
-sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged
+sketchybar --add event music_change com.apple.Music.playerInfo
 
-sketchybar --add item spotify right \
-           --set spotify drawing=off icon= icon.color=0xff1db954 \
-           label.max_chars=40 scroll_texts=on update_freq=10 \
-           script="$PLUGIN_DIR/spotify_indicator.sh" \
-           --subscribe spotify spotify_change
+sketchybar --add item music right \
+           --set music drawing=off icon= icon.color=0xfffc3c44 \
+           label.max_chars=60 scroll_texts=off update_freq=10 \
+           script="$PLUGIN_DIR/music_indicator.sh" \
+           --subscribe music music_change
 
 ##### Force all scripts to run the first time (never do this in a script) #####
 sketchybar --update
