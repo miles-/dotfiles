@@ -1,4 +1,4 @@
-.PHONY: aerospace alacritty bat bin brew check deps dunst font i3 linux mac mako nvim sketchybar spotify sway tmux waybar x zsh
+.PHONY: aerospace alacritty bat bin brew check deps dunst font i3 linux mac mac-defaults mako nvim sketchybar spotify sway tmux waybar x zsh
 
 brew:
 	brew bundle
@@ -52,7 +52,62 @@ i3:
 
 linux: deps alacritty bin dunst font i3 mako nvim spotify sway tmux waybar x zsh
 
-mac: brew deps aerospace alacritty bat nvim sketchybar tmux zsh
+mac: brew deps aerospace alacritty bat nvim sketchybar tmux zsh mac-defaults
+
+# macOS preferences
+mac-defaults:
+	# auto-hide the menu bar (sketchybar replaces it)
+	defaults write NSGlobalDomain _HIHideMenuBar -bool true
+	defaults write com.apple.controlcenter AutoHideMenuBarOption -int 0
+	# show the menu bar background instead of a transparent bar
+	defaults write NSGlobalDomain SLSMenuBarUseBlurredAppearance -bool true
+	# near-square window corners (undocumented; 0 had no effect on 27.2)
+	defaults write NSGlobalDomain NSConvolutionOverride1 -float 1
+	# hide the Dock: auto-hide with a delay too long to trigger by hovering
+	defaults write com.apple.dock autohide -bool true
+	defaults write com.apple.dock autohide-delay -float 1000
+	# don't show files on the desktop (they stay in ~/Desktop)
+	defaults write com.apple.finder CreateDesktop -bool false
+	# save screenshots to ~/screenshots
+	mkdir -p ${HOME}/screenshots
+	defaults write com.apple.screencapture location -string "${HOME}/screenshots"
+	# recommended by AeroSpace (https://nikitabobko.github.io/AeroSpace/guide and /goodies)
+	# move windows by ctrl+cmd dragging anywhere
+	defaults write NSGlobalDomain NSWindowShouldDragOnGesture -bool true
+	# no window opening animations
+	defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
+	# group windows by app in Mission Control
+	defaults write com.apple.dock expose-group-apps -bool true
+	# turn off "Displays have separate Spaces" (needs logout)
+	defaults write com.apple.spaces spans-displays -bool true
+	# Chrome shortcuts on ctrl, since AeroSpace uses cmd
+	defaults write com.google.Chrome NSUserKeyEquivalents -dict-add \
+		"Close Tab" "^w" \
+		"Find..." "^f" \
+		"New Tab" "^t" \
+		"Open Location..." "^l" \
+		"Reload This Page" "^r"
+	# Safari shortcuts on ctrl (the terminal needs Full Disk Access; skipped without it)
+	-defaults write com.apple.Safari NSUserKeyEquivalents -dict-add \
+		"Close Tab" "^w" \
+		"Find…" "^f" \
+		"New Tab" "^t" \
+		"Open Location…" "^l" \
+		"Reload Page" "^r"
+	# keyboard: short delay, fast repeat (needs logout)
+	defaults write NSGlobalDomain InitialKeyRepeat -int 15
+	defaults write NSGlobalDomain KeyRepeat -int 2
+	# natural scrolling off (needs logout)
+	defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+	# Caps Lock acts as Control (needs logout)
+	defaults -currentHost write NSGlobalDomain com.apple.keyboard.modifiermapping.0-0-0 -array '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771129</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771300</integer></dict>'
+	# Spotlight search on cmd-d, like dmenu (100 = 'd', 2 = D key code, 1048576 = cmd)
+	defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>100</integer><integer>2</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+	/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+	# restart to apply
+	-killall Dock
+	-killall Finder
+	-killall SystemUIServer
 
 mako:
 	mkdir -p ${HOME}/.config/mako
