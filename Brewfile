@@ -29,10 +29,10 @@ brew "tmux"
 brew "tree-sitter-cli"
 
 # macOS
-brew "nikitabobko/tap/aerospace"
-brew "felixkratz/formulae/sketchybar"
+cask "nikitabobko/tap/aerospace", trusted: true
+brew "felixkratz/formulae/sketchybar", trusted: true
 
-cask "alacritty"
+cask "google-chrome"
 cask "obsidian"
 
 # Fonts
