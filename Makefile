@@ -70,7 +70,10 @@ mac-defaults:
 	defaults write com.apple.finder CreateDesktop -bool false
 	# save screenshots to ~/screenshots
 	mkdir -p ${HOME}/screenshots
-	defaults write com.apple.screencapture location -string "${HOME}/screenshots"
+	# written the way the screenshot toolbar saves them; on 27.2 "location" alone was ignored
+	defaults write com.apple.screencapture location -string "~/screenshots"
+	defaults write com.apple.screencapture location-screenshot -string "~/screenshots"
+	defaults write com.apple.screencapture location-screenrecording -string "~/screenshots"
 	# recommended by AeroSpace (https://nikitabobko.github.io/AeroSpace/guide and /goodies)
 	# move windows by ctrl+cmd dragging anywhere
 	defaults write NSGlobalDomain NSWindowShouldDragOnGesture -bool true
@@ -103,6 +106,12 @@ mac-defaults:
 	defaults -currentHost write NSGlobalDomain com.apple.keyboard.modifiermapping.0-0-0 -array '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771129</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771300</integer></dict>'
 	# Spotlight search on cmd-d, like dmenu (100 = 'd', 2 = D key code, 1048576 = cmd)
 	defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>100</integer><integer>2</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+	# screenshots: cmd-shift-3/4/5 move windows in AeroSpace, so save-to-file moves to
+	# opt-cmd-shift-3/4, ctrl-cmd-shift-3/4 (clipboard) stay, and the toolbar moves to ctrl-cmd-shift-5
+	defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add \
+		28 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>51</integer><integer>20</integer><integer>1703936</integer></array><key>type</key><string>standard</string></dict></dict>' \
+		30 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>52</integer><integer>21</integer><integer>1703936</integer></array><key>type</key><string>standard</string></dict></dict>' \
+		184 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>53</integer><integer>23</integer><integer>1441792</integer></array><key>type</key><string>standard</string></dict></dict>'
 	/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 	# restart to apply
 	-killall Dock
