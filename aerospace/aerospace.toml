@@ -17,7 +17,7 @@ start-at-login = true
 
 [gaps]
 outer.top = [
-  { monitor."built-in" = 0 },
+  { monitor."built-in" = 32 },
   { monitor."main" = 32 },
   32
 ]
