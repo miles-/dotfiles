@@ -4,3 +4,6 @@
 [submodule "bat/catppuccin"]
 	path = bat/catppuccin
 	url = https://github.com/catppuccin/bat
+[submodule "btop/catppuccin"]
+	path = btop/catppuccin
+	url = https://github.com/catppuccin/btop

@@ -1,4 +1,4 @@
-.PHONY: aerospace alacritty bat bin brew check deps dunst font i3 linux mac mac-defaults mako nvim sketchybar spotify sway tmux waybar x zsh
+.PHONY: aerospace alacritty bat bin brew btop check deps dunst font i3 linux mac mac-defaults mako nvim sketchybar spotify sway tmux waybar x zsh
 
 brew:
 	brew bundle
@@ -34,6 +34,10 @@ bin:
 	ln -fs $(CURDIR)/bin/spotify-nowplaying.sh ${HOME}/bin/spotify-nowplaying.sh
 	ln -fs $(CURDIR)/bin/weather.sh ${HOME}/bin/weather.sh
 
+btop:
+	mkdir -p ${HOME}/.config/btop/themes
+	ln -fs $(CURDIR)/btop/catppuccin/themes/catppuccin_mocha.theme ${HOME}/.config/btop/themes/catppuccin_mocha.theme
+
 dunst:
 	mkdir -p ${HOME}/.config/dunst
 	# add alias for dunst
@@ -50,9 +54,9 @@ i3:
 	ln -fs $(CURDIR)/i3/config ${HOME}/.config/i3/config
 	ln -fs $(CURDIR)/i3/i3status ${HOME}/.config/i3status/config
 
-linux: deps alacritty bin dunst font i3 mako nvim spotify sway tmux waybar x zsh
+linux: deps alacritty bin btop dunst font i3 mako nvim spotify sway tmux waybar x zsh
 
-mac: brew deps aerospace alacritty bat nvim sketchybar tmux zsh mac-defaults
+mac: brew deps aerospace alacritty bat btop nvim sketchybar tmux zsh mac-defaults
 
 # macOS preferences
 mac-defaults:
@@ -177,6 +181,7 @@ check:
 	check $(CURDIR)/alacritty/catppuccin/catppuccin-mocha.toml ${HOME}/.config/alacritty/catppuccin/catppuccin-mocha.toml; \
 	check $(CURDIR)/bat/config ${HOME}/.config/bat/config; \
 	check $(CURDIR)/bat/catppuccin/themes ${HOME}/.config/bat/themes; \
+	check $(CURDIR)/btop/catppuccin/themes/catppuccin_mocha.theme ${HOME}/.config/btop/themes/catppuccin_mocha.theme; \
 	check $(CURDIR)/nvim/lua ${HOME}/.config/nvim/lua; \
 	check $(CURDIR)/nvim/init.lua ${HOME}/.config/nvim/init.lua; \
 	check $(CURDIR)/nvim/lazy-lock.json ${HOME}/.config/nvim/lazy-lock.json; \
