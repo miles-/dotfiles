@@ -36,7 +36,6 @@ return {
         'ruby',
         'sql',
         'terraform',
-        'tmux',
         'toml',
         'typescript',
         'vim',
