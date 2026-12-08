@@ -87,14 +87,7 @@ mac-defaults:
 	defaults write com.apple.dock expose-group-apps -bool true
 	# turn off "Displays have separate Spaces" (needs logout)
 	defaults write com.apple.spaces spans-displays -bool true
-	# Chrome shortcuts on ctrl, since AeroSpace uses cmd
-	defaults write com.google.Chrome NSUserKeyEquivalents -dict-add \
-		"Close Tab" "^w" \
-		"Find..." "^f" \
-		"New Tab" "^t" \
-		"Open Location..." "^l" \
-		"Reload This Page" "^r"
-	# Safari shortcuts on ctrl (the terminal needs Full Disk Access; skipped without it)
+	# Safari shortcuts on ctrl, since AeroSpace uses cmd (the terminal needs Full Disk Access; skipped without it)
 	-defaults write com.apple.Safari NSUserKeyEquivalents -dict-add \
 		"Close Tab" "^w" \
 		"Find…" "^f" \

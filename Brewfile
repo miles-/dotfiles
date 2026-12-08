@@ -32,8 +32,8 @@ brew "tree-sitter-cli"
 cask "nikitabobko/tap/aerospace", trusted: true
 brew "felixkratz/formulae/sketchybar", trusted: true
 
-cask "google-chrome"
 cask "obsidian"
+cask "tailscale-app"
 
 # Fonts
 cask "font-hack-nerd-font"
